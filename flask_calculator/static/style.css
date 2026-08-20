@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+.container {
+    width: 480px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+}
+
+h1 {
+    color: #333;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin: 8px 0 16px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    background: #222;
+    color: white;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e8f5e9;
+    font-size: 18px;
+}

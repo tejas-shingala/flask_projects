@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "nav.html" %}
+    <div class="container">
+        <h1>Marks</h1>
+        <form method="POST" class="inline">
+            <select name="student_id" required>
+                {% for student in students %}
+                <option value="{{ student.id }}">{{ student.name }}</option>
+                {% endfor %}
+            </select>
+            <select name="course_id" required>
+                {% for course in courses %}
+                <option value="{{ course.id }}">{{ course.name }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="exam" placeholder="Exam" required>
+            <input type="number" step="0.01" name="score" placeholder="Score" required>
+            <button type="submit">Save</button>
+        </form>
+        <table>
+            <tr><th>Student</th><th>Course</th><th>Exam</th><th>Score</th></tr>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.student_name }}</td>
+                <td>{{ row.course_name }}</td>
+                <td>{{ row.exam }}</td>
+                <td>{{ row.score }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

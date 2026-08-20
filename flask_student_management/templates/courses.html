@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "nav.html" %}
+    <div class="container">
+        <h1>Courses</h1>
+        <form method="POST" action="{{ url_for('add_course') }}" class="inline">
+            <input type="text" name="name" placeholder="Course name" required>
+            <input type="text" name="code" placeholder="Code" required>
+            <button type="submit">Add</button>
+        </form>
+        <table>
+            <tr><th>Name</th><th>Code</th><th></th></tr>
+            {% for course in courses %}
+            <tr>
+                <td>{{ course.name }}</td>
+                <td>{{ course.code }}</td>
+                <td><a href="{{ url_for('delete_course', course_id=course.id) }}">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "nav.html" %}
+    <div class="container">
+        <h1>Shopping Cart</h1>
+        {% if items %}
+        <table>
+            <tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th><th></th></tr>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>Rs {{ "%.2f"|format(item.product.price) }}</td>
+                <td>Rs {{ "%.2f"|format(item.subtotal) }}</td>
+                <td><a href="{{ url_for('remove_from_cart', product_id=item.product.id) }}">Remove</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p><strong>Total: Rs {{ "%.2f"|format(total) }}</strong></p>
+        <a href="{{ url_for('checkout') }}">Checkout</a>
+        {% else %}
+        <p>Cart is empty.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
