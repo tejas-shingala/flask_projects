@@ -1,0 +1,14 @@
+---
+description: Project conventions for AI-Based Fake Social Media Profile Detection & Reporting System (SIH1364)
+globs: **/*.py, **/*.csv, **/*.md
+---
+
+# Project Guidelines - SIH1364
+
+- **Architecture**: Clean 3-tier separation: UI (`app.py`), Business Logic (`src/`), Data Persistence (`data/`, SQLite).
+- **Type Safety & Validation**: Use Pydantic v2 schemas (`src/schemas.py`) and explicit Python type hints throughout.
+- **Explainability**: Every rule in `src/rules_engine.py` must return rule_id, title, category, severity, triggered, score_delta, explanation, and recommendation.
+- **Hybrid Scoring**: Risk score combining 70% transparent rules and 30% ML classifier score, with graceful fallback to rules-only mode if no trusted model exists.
+- **Security & Privacy**: No network scraping, no social media platform logins, no hardcoded API keys, sanitized HTML text output, parameterized SQL queries.
+- **Data Attributes**: Never use sensitive or protected personal characteristics (race, religion, caste, gender, disability, nationality).
+- **Testing**: Maintain comprehensive tests in `tests/` passing cleanly with `pytest`.

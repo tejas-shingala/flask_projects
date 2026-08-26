@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  fake-profile-detector:
+    build: .
+    container_name: sih1364-fake-profile-detector
+    ports:
+      - "8501:8501"
+    environment:
+      - APP_ENV=production
+      - RULES_WEIGHT=0.70
+      - ML_WEIGHT=0.30
+      - DATABASE_PATH=data/fake_profiles.db
+      - IMAGE_VERIFICATION_PROVIDER=demo
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    restart: unless-stopped

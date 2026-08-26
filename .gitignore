@@ -1,0 +1,12 @@
+env/
+**/env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+*.egg-info/
+models/*.joblib
+models/*.pkl
+models/*.pickle
+reports/*.pdf
