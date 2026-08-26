@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if expense %}Edit Expense{% else %}Add Expense{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('index') }}">History</a>
+        <a href="{{ url_for('add') }}">Add Expense</a>
+    </nav>
+    <div class="container">
+        <h1>{% if expense %}Edit Expense{% else %}Add Expense{% endif %}</h1>
+        <form method="POST">
+            <label>Description</label>
+            <input type="text" name="description" value="{{ expense.description if expense else '' }}" required>
+            <label>Amount</label>
+            <input type="number" step="0.01" name="amount" value="{{ expense.amount if expense else '' }}" required>
+            <label>Category</label>
+            <select name="category">
+                {% set cat = expense.category if expense else 'Food' %}
+                <option value="Food" {% if cat == 'Food' %}selected{% endif %}>Food</option>
+                <option value="Travel" {% if cat == 'Travel' %}selected{% endif %}>Travel</option>
+                <option value="Bills" {% if cat == 'Bills' %}selected{% endif %}>Bills</option>
+                <option value="Shopping" {% if cat == 'Shopping' %}selected{% endif %}>Shopping</option>
+                <option value="Other" {% if cat == 'Other' %}selected{% endif %}>Other</option>
+            </select>
+            <label>Date</label>
+            <input type="date" name="date" value="{{ expense.date if expense else today }}" required>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Quiz Application</h1>
+        <form action="{{ url_for('start') }}" method="POST">
+            <label>Your Name</label>
+            <input type="text" name="name" required>
+            <button type="submit">Start Quiz</button>
+        </form>
+        <p><a href="{{ url_for('leaderboard') }}">Leaderboard</a></p>
+    </div>
+</body>
+</html>

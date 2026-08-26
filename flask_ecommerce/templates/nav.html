@@ -1,0 +1,12 @@
+<nav>
+    <a href="{{ url_for('home') }}">Shop</a>
+    <a href="{{ url_for('cart') }}">Cart</a>
+    {% if session.get('user_id') %}
+    <a href="{{ url_for('orders') }}">Orders</a>
+    <a href="{{ url_for('logout') }}">Logout ({{ session.username }})</a>
+    {% else %}
+    <a href="{{ url_for('register') }}">Register</a>
+    <a href="{{ url_for('login') }}">Login</a>
+    {% endif %}
+    <a href="{{ url_for('admin_login') }}">Admin</a>
+</nav>

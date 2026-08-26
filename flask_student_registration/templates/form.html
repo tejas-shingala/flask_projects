@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% if student %}Edit Student{% else %}Add Student{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('students') }}">Students</a>
+        <a href="{{ url_for('add_student') }}">Add Student</a>
+    </nav>
+    <div class="container">
+        <h1>{% if student %}Edit Student{% else %}Add Student{% endif %}</h1>
+        <form method="POST">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ student.name if student else '' }}" required>
+            <label>Email</label>
+            <input type="email" name="email" value="{{ student.email if student else '' }}" required>
+            <label>Phone</label>
+            <input type="text" name="phone" value="{{ student.phone if student else '' }}" required>
+            <label>Course</label>
+            <input type="text" name="course" value="{{ student.course if student else '' }}" required>
+            <label>Semester</label>
+            <input type="text" name="semester" value="{{ student.semester if student else '' }}" required>
+            <label>City</label>
+            <input type="text" name="city" value="{{ student.city if student else '' }}" required>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</body>
+</html>

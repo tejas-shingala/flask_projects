@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "nav.html" %}
+    <div class="container">
+        <h1>My Orders</h1>
+        <table>
+            <tr><th>Order ID</th><th>Date</th><th>Total</th></tr>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.id }}</td>
+                <td>{{ order.created }}</td>
+                <td>Rs {{ "%.2f"|format(order.total) }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">No orders yet.</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

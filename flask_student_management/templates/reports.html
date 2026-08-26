@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% include "nav.html" %}
+    <div class="container">
+        <h1>Reports</h1>
+        <h2>Attendance</h2>
+        <table>
+            <tr><th>Student</th><th>Present</th><th>Total</th></tr>
+            {% for row in attendance_report %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.present }}</td>
+                <td>{{ row.total }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <h2>Marks Average</h2>
+        <table>
+            <tr><th>Student</th><th>Course</th><th>Average</th></tr>
+            {% for row in marks_report %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.course_name }}</td>
+                <td>{{ "%.2f"|format(row.average) }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

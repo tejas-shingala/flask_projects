@@ -1,11 +1,15 @@
 env/
 **/env/
+venv/
+**/venv/
 __pycache__/
+**/__pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .venv/
 *.egg-info/
+**/instance/*.db
 models/*.joblib
 models/*.pkl
 models/*.pickle

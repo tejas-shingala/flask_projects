@@ -1,0 +1,58 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+nav {
+    background: #222;
+    padding: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 25px;
+}
+
+.container {
+    width: 80%;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+}
+
+.flash {
+    background: #fff3cd;
+    padding: 10px;
+    margin-bottom: 16px;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 140px;
+}
+
+input[type="submit"] {
+    width: auto;
+    background: #222;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+article {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 16px;
+}
+
+a {
+    color: #1565c0;
+}
